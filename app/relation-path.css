@@ -1,0 +1,33 @@
+.rp-picker {margin:9px 12px 14px}
+.rp-trace,.rp-close {background:white;font-size:12px}
+.rp-trace[aria-expanded=true] {border-color:#aa98c5;color:#593980}
+.rp-candidates {margin-top:7px}
+.rp-candidates .hint {margin:7px 0}
+.rp-results {padding:3px 0 5px}
+.rp-results h4 {margin:5px 0;color:#62566f;font-size:12px;font-weight:600}
+.rp-root {display:block;margin:3px 0;padding:5px 8px;width:100%;border:1px solid #dedce4;background:white;text-align:left}
+.rp-root strong,.rp-root small {display:block;overflow-wrap:anywhere}
+.rp-root strong {font:600 12px/1.45 "IBM Plex Mono",Menlo,monospace}
+.rp-root small {color:#646373;font-size:11px}
+.rp-view {padding:14px clamp(9px,3%,25px) 30px;max-width:860px;margin:0 auto}
+.rp-heading {display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px}
+.rp-heading h2 {margin:0;font-size:15px}
+.rp-path {padding:0;margin:0;list-style:none}
+.rp-row {margin:0;list-style:none}
+.rp-node {position:relative;display:block;width:100%;padding:7px 9px 7px 27px;text-align:left;background:#fff;border:1px solid #cfcbd8;border-radius:7px;overflow-wrap:anywhere}
+.rp-node::before {content:"";position:absolute;left:9px;top:14px;border:1px solid #765aa3;border-radius:50%;width:7px;height:7px;background:#f2eef9}
+.rp-node strong,.rp-role,.rp-file {display:block}
+.rp-node strong {font:600 13px/1.45 "IBM Plex Mono",Menlo,monospace}
+.rp-file {font-size:11px;color:#686572}
+.rp-role {color:#695578;font-size:11px}
+.rp-node.rp-changed {background:#fff4d2;border-color:#d8b45b}
+.rp-node.rp-changed::before {background:#ffc650;border-color:#aa7b19}
+.rp-node[aria-pressed=true] {outline:2px solid #7658a5;outline-offset:-2px}
+.rp-wire {--rp-wire:#888392;position:relative;margin-left:13px;border-left:1px solid var(--rp-wire);padding:6px 5px 6px 14px;min-height:24px}
+.rp-wire::after {content:"";position:absolute;left:-3.5px;bottom:1px;width:5px;height:5px;border:solid var(--rp-wire);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.rp-wire.rp-candidate {border-left-style:dashed}
+.rp-wire.rp-to-change {--rp-wire:#b38421}
+.rp-edge {font-size:11px;line-height:1.45;color:#60566e;overflow-wrap:anywhere}
+.rp-edge summary {cursor:pointer}
+.rp-edge span {display:block;margin:3px 0 0 9px}
+.rp-edge summary:focus-visible,.rp-node:focus-visible,.rp-close:focus-visible,.rp-root:focus-visible,.rp-trace:focus-visible {outline:2px solid #5f408a;outline-offset:1px}

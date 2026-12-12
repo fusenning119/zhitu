@@ -1,0 +1,4 @@
+interface:
+  display_name: "枝图"
+  short_description: "按业务功能、运行场景和 Git 变更浏览源码，生成可离线打开的固定界面枝图。"
+  default_prompt: "用 $zhitu 为当前仓库生成枝图，从业务场景进入源码并查看本次变更。"

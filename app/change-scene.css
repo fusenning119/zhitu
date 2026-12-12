@@ -1,0 +1,56 @@
+.change-scene-view {
+    --cs-stroke:#9385a3; --cs-member:#b2a6be; --cs-focus:#6946a3;
+    --cs-amber-fill:#fff0bc; --cs-amber-edge:#aa7200; --cs-amber-ink:#583a04;
+    max-width:900px;margin:0 auto;padding:18px 16px 28px;color:#302b38;
+    font:14px/1.5 "Inter",-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;
+}
+.cs-head {padding:12px 16px;background:#fff;border:1px solid #d8d3de;border-radius:8px}
+.cs-head h2,.cs-flow h3 {margin:0;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+.cs-head p,.cs-boundary,.cs-step-note {margin:5px 0 0;color:#586170;font-size:12px;overflow-wrap:anywhere}
+.cs-branch {margin:0 0 0 12px;padding:12px 0 0 16px;border-left:1px dashed var(--cs-member)}
+.cs-link-label {position:relative;display:block;margin:-2px 0 4px;font-size:11px;color:#64566e}
+.cs-link-label::before {position:absolute;content:"";top:50%;left:-16px;width:12px;border-top:1px dashed var(--cs-member)}
+.cs-siblings {display:grid;gap:5px;grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))}
+.cs-node,.cs-step {
+    display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:0;padding:7px 9px;
+    border:1px solid #d9d4e0;border-radius:6px;background:#fff;color:#302b38;text-align:left;overflow-wrap:anywhere;
+}
+.cs-node strong,.cs-step b {font-size:12px;font-weight:600}
+.cs-node small,.cs-step small,.cs-actions small {font-size:11px;color:#626172}
+.cs-node[aria-pressed=true],.cs-step[aria-current=step] {background:#f6f2fc;border-color:var(--cs-focus);box-shadow:inset 2px 0 var(--cs-focus)}
+.cs-node:hover,.cs-step:hover {background:#f6f4fa;color:#302b38}
+.cs-node:focus-visible,.cs-step:focus-visible,.cs-more summary:focus-visible {outline:2px solid var(--cs-focus);outline-offset:2px}
+.cs-more {margin:5px 0}.cs-more summary {font-size:11px;cursor:pointer;color:#60437a}.cs-more[open] summary {margin-bottom:5px}
+.cs-actions {display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 3px 28px}
+.cs-flow {margin-top:16px;padding:12px;border:1px solid #d9d4e0;border-radius:8px;background:rgba(255,255,255,.94)}
+.cs-route-choice {max-width:100%;margin:8px 0;font-size:12px}
+.cs-trace {padding:0; margin:10px 0; list-style:none}
+.cs-hop {list-style:none;margin:0;padding:0}
+.cs-step {width:100%;max-width:440px}
+.cs-edge {display:flex;align-items:center;position:relative;min-height:23px;margin-left:14px;padding-left:10px;border-left:1px solid var(--cs-stroke);color:#64566e;font-size:10px}
+.cs-edge::after {content:"";width:5px;height:5px;border:solid var(--cs-stroke);border-width:0 1px 1px 0;transform:rotate(45deg);position:absolute;bottom:1px;left:-3.5px}
+.cs-edge.cs-association {border-style:none none none dashed}
+.cs-edge.cs-association::after {display:none}
+.cs-boundary {margin:9px 0}
+.cs-step-note {margin-bottom:8px}
+@media(max-width:750px){.change-scene-view{padding:10px 6px}.cs-flow{padding:8px}.cs-branch{margin-left:4px;padding-left:12px}.cs-link-label::before{left:-12px;width:8px}}
+.cs-fold {margin:12px 0;border:1px solid #d9d4e0;border-radius:8px;padding:8px;background:#fff}
+.cs-fold>summary {cursor:pointer;font-size:13px;font-weight:600;color:#43384f}
+.scenario-chart-frame > .cs-journey-overview {display:block;padding:0;border:0;background:transparent}
+.cs-journey {display:block;width:100%;height:auto;background:radial-gradient(#e1dfe6 .75px,transparent .75px) 0 0 / 16px 16px}
+.cs-landmark {height:calc(100% - 4px);width:calc(100% - 4px);margin:2px;border:1px solid #ac9cbb;background:white;border-radius:7px;color:#32283d;font-size:15px;font-weight:600;overflow-wrap:anywhere;line-height:1.35;cursor:pointer}
+.cs-landmark:is(:hover,:focus-visible),.cs-landmark[aria-pressed=true]{background:#f6f2fc;border-color:#7046a1}
+.cs-journey-edge path {fill:none;stroke:#8a7899;stroke-width:1.5}
+.cs-journey-edge text {font:12px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#5a4966;stroke:white;stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+
+.cs-change-legend {display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.cs-change-legend span {display:inline-flex;align-items:center;gap:5px}
+.cs-legend-mark::before {content:"";width:12px;height:9px;border:1px solid var(--cs-amber-edge);border-radius:3px;background:var(--cs-amber-fill)}
+.cs-legend-link::before {content:"→";color:var(--cs-amber-edge);font-size:18px;line-height:1}
+.cs-step.cs-changed,.cs-landmark.cs-changed {background:var(--cs-amber-fill);border-color:var(--cs-amber-edge);color:var(--cs-amber-ink)}
+.cs-step.cs-changed small{color:var(--cs-amber-ink)}
+.cs-landmark[aria-pressed=true],.cs-step[aria-current=step]{box-shadow:inset 3px 0 var(--cs-focus);border-color:var(--cs-focus)}
+.cs-landmark:focus-visible,.cs-step:focus-visible {outline:2px solid var(--cs-focus);outline-offset:0}
+.cs-edge.cs-into-change {--cs-stroke:var(--cs-amber-edge);border-left-width:2px;color:var(--cs-amber-ink)}
+.cs-journey-edge.cs-into-change path {stroke:var(--cs-amber-edge);stroke-width:2.4}
+.cs-journey-edge.cs-into-change text {fill:var(--cs-amber-ink)}
